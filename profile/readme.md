@@ -2,20 +2,21 @@
   Xeyday
 </h1>
 
-Xeyday is a gamedev framework.
-It consists of a set of independent modules, each of which can be easily integrated into your project.
+Xeyday is a game engine built upon a modular multimedia application framework primarily focused on game development.
+Each module can be integrated into your project individually, along with any required dependencies.
 
-- Framework
-    - Core
-        - xeyday.log
-        - xeyday.debug
-        - xeyday.vfs — an extensible virtual file system
-        - [xeyday.math](https://github.com/Xeyday/math)
-        - xeyday.hlrhi (high-level render hardware interface) — exposes frame graph API
-        - xeyday.sound — provides a sound scene API
-    - Middleware
-        - xeyday.forge — an asset manager on top of xeyday.vfs
-        - xeyday.symphony — a sound manager on top of xeyday.sound
-        - xeyday.telemetry — data collection, including statistics, and output from xeyday.log and xeyday.debug
-    - Meta
-        - xeyday — a meta module that links to itself all the modules above, which you can link to your project and use everything Xeyday framework provides
+- **Kernel**
+    - [Xeyday.Fundamentals](https://github.com/Xeyday/fundamentals) — a common foundation for the entire framework: target environment detection, compiler abstractions and intrinsics, constants, fundamental types, and CMake and CI support
+- **Core** — independent low-level modules that provide basic and extensible functionality
+    - [Xeyday.Log](https://github.com/Xeyday/log)
+    - Xeyday.Debug
+    - Xeyday.VFS — an extensible virtual file system
+    - [Xeyday.Math](https://github.com/Xeyday/math)
+    - Xeyday.HLRHI (High-Level Render Hardware Interface) — a frame graph–based rendering abstraction implemented directly on top of graphics APIs, without an intermediate low-level RHI layer
+    - Xeyday.Sound — a sound scene API
+- **Middleware** — domain-specific modules built on top of lower-level modules
+    - Xeyday.Forge — an asset manager built on Xeyday.VFS
+    - Xeyday.Symphony — a sound manager built on Xeyday.Sound
+    - Xeyday.Telemetry — a data collection module for telemetry, including statistics and output from Xeyday.Log and Xeyday.Debug
+- **Framework**
+    - Xeyday — an umbrella module that aggregates everything into a game engine, allowing your project to use it by linking against a single module
